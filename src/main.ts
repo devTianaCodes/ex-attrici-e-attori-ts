@@ -189,9 +189,20 @@ export async function getAllActresses(): Promise<Actress[]> {
 
 
 export async function getActresses(ids: number[]): Promise<(Actress | null)[]> {
-  const actressesPromises = ids.map((id) => getActress(id));
+  try {
+    const promises = ids.map((id) => getActress(id));
+    const actresses = await Promise.all(promises);
 
-  return Promise.all(actressesPromises);
+    return actresses;
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error('Errore durante il recupero delle attrici:', error);
+    } else {
+      console.error('Errore sconosciuto:', error);
+    }
+
+    return [];
+  }
 }
 
 
