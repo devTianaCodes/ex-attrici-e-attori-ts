@@ -177,6 +177,26 @@ export async function getAllActresses(): Promise<Actress[]> {
   }
 }
 
+// 📌 Milestone 5
+// Crea una funzione getActresses che riceve un array di numeri,
+// gli id delle attrici.
+// Per ogni id nell'array, usa la funzione getActress creata
+// nella Milestone 3 per recuperare l'attrice corrispondente.
+// L'obiettivo è ottenere una lista di risultati in parallelo,
+// quindi usa Promise.all.
+// La funzione deve restituire un array contenente elementi di tipo
+// Actress oppure null, se l'attrice non è stata trovata.
+
+
+export async function getActresses(ids: number[]): Promise<(Actress | null)[]> {
+  const actressesPromises = ids.map((id) => getActress(id));
+
+  return Promise.all(actressesPromises);
+}
+
+
+
+
 const app = document.querySelector<HTMLDivElement>('#app');
 
 if (app) {
